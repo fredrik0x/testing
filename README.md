@@ -33,9 +33,11 @@ device
 [AI delegating user](#AI-delegating-user)
 [Average Ethereum user](#Average-Ethereum-user)
 [Cypherpunk sovereign user](#Cypherpunk-sovereign-user)
-[Jouralists in oppressed country](#Journalist-in-oppressed-country)
+[Journalist in oppressed country](#Journalist-in-oppressed-country)
 [Journalist in western country](#Journalist-in-western-country)
 [NGO / open-source foundation worker](#NGO--open-source-foundation-worker)
+[Non-financial issuer / operator](#Non-financial-issuer--operator)
+[Non-financial participant / verifier](#Non-financial-participant--verifier)
 [Institutional ETH holder / DAT / ETF-like actor](#Institutional-ETH-holder--DAT--ETF-like-actor)
 [Bank / regulated financial institution](#Bank--regulated-financial-institution)
 [Dapp developer](#Dapp-developer)
@@ -43,7 +45,7 @@ device
 [Unbanked / underbanked user](#Unbanked--underbanked-user)
 [Small merchant in unstable economy](#Small-merchant-in-unstable-economy)
 [Global Freelancer](#Global-freelancer)
-[Humanitarian aid operator]((#Humanitarian-aid-operator))
+[Humanitarian aid operator](#Humanitarian-aid-operator)
 [Home validator / solo staker](#Home-validator--solo-staker)
 [Corporate treasury / web3 startup](#Corporate-treasury--web3-startup)
 
@@ -65,7 +67,7 @@ Ethereum protocol is decentralized, but the user's path is centralized at nearly
 | Wallet | Browser wallet, mobile wallet, embedded wallet |
 | RPC | Default external RPC |
 | Data | Indexer, explorer, token list, price API |
-| Meta layer | DNS, CDN, frontend hosting, chain config |
+| Meta layer | DNS, CDN, frontend hosting, chain config, simulation API |
 | Chain | L1, L2, bridge, contract |
 | Recovery | Email, seed phrase, cloud backup, social recovery |
 
@@ -89,6 +91,22 @@ Ethereum protocol is decentralized, but the user's path is centralized at nearly
 - The simulation API is correct.
 - The L2 sequencer includes the transaction.
 - The recovery provider cannot capture the account.
+- The user can exit if the app, frontend, RPC, L2, or recovery provider fails.
+
+### Access Layer failure
+
+The user thinks they are using Ethereum directly, but their practical path depends on centralized RPCs, hosted frontends, token metadata, indexers, simulation APIs, wallet defaults, app stores, and recovery providers.
+
+### Access Layer asks
+
+- CROPS access receipt.
+- Wallet-visible trust assumptions.
+- RPC portability.
+- Private reads.
+- Verifiable frontends.
+- Verified metadata.
+- Clear-signing and local simulation.
+- Credible recovery and exit paths.
 
 
 
@@ -137,6 +155,19 @@ Ethereum gives this user a neutral execution and settlement layer that does not 
 | Delegate | Narrow, revocable delegation only |
 | Exit | Full portability across wallets, nodes, frontends, networks |
 
+### Hidden trust assumptions
+
+- Local node or light client verifies state instead of trusting external RPC.
+- Frontends are reproducible, signed, locally hosted, or otherwise verifiable.
+- Token metadata and chain configuration are verified, not blindly trusted.
+- Private reads do not leak wallet graph or IP address.
+- Transaction construction can be independently checked.
+- L2, bridge, and sequencer assumptions are understood before funds are moved there.
+- AI tools, if used, run locally and never become signing authority.
+
+### Access Layer failure
+
+Even if the user runs their own node, CROPS can still fail through compromised dapp UIs, spoofed metadata, bridge frontends, L2 sequencer APIs, hosted simulation services, or unsafe wallet signing flows.
 
 ### Asks
 
@@ -148,6 +179,8 @@ Ethereum gives this user a neutral execution and settlement layer that does not 
 - Metadata verification.
 - Plausible-deniability wallet modes.
 - Transaction construction that can be independently verified.
+- Local-first dapp interfaces.
+- Strong account portability and credible exits.
 
 
 ## Journalist in oppressed country
@@ -166,8 +199,8 @@ Ethereum can provide funding, emergency savings, censorship-resistant payments, 
 | Network | Censored mobile ISP, public Wi-Fi, Tor bridges, VPN |
 | Browser | Tor Browser |
 | Wallet | Mobile wallet, hidden wallet, emergency wallet |
-| RPC | Default RPC
-| Frontend | Donation page, wallet app, stablecoin app |
+| RPC | Default RPC, ideally private RPC or Tor-compatible route |
+| Frontend | Donation page, wallet app, stablecoin app, publishing/provenance page |
 | Recovery | Memorized backup, trusted foreign contact, split recovery |
 
 ### Cores
@@ -197,10 +230,12 @@ Ethereum can provide funding, emergency savings, censorship-resistant payments, 
 - Wallet notifications do not expose activity.
 - Public address reuse does not expose donors/sources.
 - Recovery helpers cannot steal funds.
+- Token metadata and stablecoin identity are authentic.
+- Publishing/provenance tools do not expose sources.
 
 ### Access Layer failure
 
-The journalist receives funds but exposes their donors, sources, location, or escape route through RPC logs, public address reuse, notifications, exchange links, or device seizure.
+The journalist receives funds but exposes their donors, sources, location, or escape route through RPC logs, public address reuse, notifications, exchange links, browser metadata, or device seizure.
 
 ### Access Layer asks
 
@@ -209,6 +244,11 @@ The journalist receives funds but exposes their donors, sources, location, or es
     - Decoy wallet.
     - Duress mode.
     - Privacy.
+    - Address rotation.
+    - Private reads.
+    - Tor-native transaction submission.
+- Source-safe payment playbooks.
+- Signed donation and publishing frontends.
 - Plausible-deniability tooling.
 
 
@@ -259,6 +299,8 @@ Ethereum can support independent funding, source payments, document timestamping
 - RPC/indexer does not leak sensitive lookups.
 - Hosted publishing/donation infrastructure remains available.
 - Transaction history does not reveal sources.
+- Document timestamping/provenance does not reveal more than intended.
+- Donation, grant, or legal-defense pages can be migrated if pressured or censored.
 
 ### Access Layer failure
 
@@ -269,6 +311,8 @@ A public donation address becomes a surveillance endpoint that reveals donors, s
 - Source-safe payment playbooks.
 - Signed donation frontends.
 - Wallet identity separation.
+- Private donor flows.
+- Provenance tools with selective disclosure.
 
 
 ## NGO / open-source foundation worker
@@ -317,6 +361,9 @@ Ethereum enables global grants, public-goods funding, transparent treasury manag
 - Accounting/indexer data is correct.
 - Public treasury flows do not endanger grantees.
 - Signers understand transactions.
+- Grant dashboards do not expose vulnerable recipients.
+- Donations, grants, and public reporting do not collapse recipient privacy.
+- Alternative frontends and RPCs exist if the main provider disappears.
 
 ### Access Layer failure
 
@@ -328,6 +375,176 @@ The NGO may experience compromised frontends or exposes recipients through publi
 - Verifiable frontends.
 - Clear-signing for multisig actions.
 - Public transparency with private recipients.
+- Recipient-risk threat models.
+- Private grant disbursement patterns.
+
+
+## Non-financial issuer / operator
+
+A sophisticated actor wants to run or issue something onchain where the primary purpose is not financial transfer.
+
+Examples include a DAO running an onchain vote, a cooperative running a member vote, a local government running a public consultation, an open-source project publishing onchain version history, a maintainer publishing release attestations, a certificate authority publishing revocations, a university issuing credentials, or a standards body publishing voting eligibility.
+
+Ethereum gives this actor a neutral public record, tamper resistance, global verifiability, censorship resistance, durable audit trails, and open infrastructure.
+
+### Access stack
+
+| Layer | Likely setup |
+|---|---|
+| Computer | Managed laptop or developer workstation |
+| OS | macOS, Linux, Windows |
+| Wallet | Safe multisig, hardware wallet, smart account |
+| RPC/node | Own node, managed RPC, fallback RPC |
+| Frontend | Voting UI, revocation UI, version-control UI, attestation UI |
+| Data | Indexers, membership lists, attestations, proofs |
+| Proving | ZK membership / eligibility proofs |
+| Sponsorship | Paymaster or gas sponsor |
+| Recovery | Admin key rotation, multisig recovery, exit process |
+
+### Cores
+
+| Verb | Requirement |
+|---|---|
+| Read | Operator verifies system state and participation |
+| Write | Operator publishes votes, revocations, releases, attestations, or registries |
+| Prove | Operator verifies eligibility without exposing unnecessary data |
+| Delegate | Operator delegates admin rights safely |
+| Exit | Participants can verify or participate if the operator frontend disappears |
+
+### CROPS dependency
+
+| Property | Importance |
+|---|---:|
+| Censorship resistance | 5 |
+| Open source | 5 |
+| Privacy | 4 |
+| Security | 5 |
+
+### Hidden trust assumptions
+
+- Operator frontend is authentic.
+- Vote, certificate, or version-control UI is not compromised.
+- Membership proofs are correct.
+- Sponsor cannot selectively include users.
+- Indexer does not hide votes, revocations, releases, or attestations.
+- Participants can verify results independently.
+- Admin keys cannot alter outcomes after the fact.
+- The contract state is readable without trusting the operator.
+
+### Access Layer failure
+
+The operator runs a “decentralized” vote, revocation registry, release system, or attestation system, but users still depend on one frontend, one sponsor, one RPC, one indexer, or one admin.
+
+### Access Layer asks
+
+- Signed/verifiable frontends.
+- Public templates for onchain voting.
+- Public templates for certificate revocation.
+- Public templates for version and release attestations.
+- Verifiable membership systems.
+- ZK eligibility proofs.
+- Non-discretionary gas sponsorship.
+- Verifiable indexers.
+- Simple audit views.
+- Emergency frontend and RPC fallback.
+
+
+## Non-financial participant / verifier
+
+This person is not necessarily an Ethereum user. They are using Ethereum because an institution, DAO, cooperative, government, project, or standard chose Ethereum as the public verification layer.
+
+This may be their first and only Ethereum interaction.
+
+Examples include a DAO member voting once, a citizen voting in a local consultation, a cooperative member voting on a proposal, an employee checking credential validity, a browser or OS checking certificate revocation, a developer verifying package release provenance, or a user checking whether a certificate, credential, software release, or vote has been revoked or modified.
+
+Ethereum provides a public verification layer that can outlive the operator and resist tampering.
+
+### Access stack
+
+| Layer | Likely setup |
+|---|---|
+| Device | Mobile phone or ordinary laptop |
+| OS | iOS, Android, macOS, Windows |
+| Browser | Normal browser, no extension |
+| Wallet | None, embedded wallet, passkey wallet, one-time smart account |
+| ETH balance | Usually zero |
+| RPC | Hidden behind app/frontend |
+| Read client | Needs proof-carrying UI or embedded light-client verification |
+| Sponsorship | Gas paid automatically by rules, not by operator discretion |
+| Proving | ZK proof of membership/eligibility |
+| Recovery | Usually not relevant, unless persistent membership account exists |
+
+### Cores
+
+| Verb | Requirement |
+|---|---|
+| Read | Verify result, revocation, release, or vote without trusting the operator |
+| Write | Vote or submit action without owning ETH |
+| Prove | Prove membership or eligibility privately |
+| Delegate | Rare; may delegate vote or signing authority |
+| Exit | Verify or participate if the main UI is down or censored |
+
+### CROPS dependency
+
+| Property | Importance |
+|---|---:|
+| Censorship resistance | 5 |
+| Open source | 4 |
+| Privacy | 5 for voting; 3-4 for verification |
+| Security | 5 |
+
+### Hidden trust assumptions
+
+- UI shows the real proposal, certificate, or release.
+- Vote choices are not modified by the frontend.
+- Membership proof does not reveal identity.
+- Gas sponsorship is not discretionary.
+- Operator cannot choose whose transactions get sponsored.
+- Participant can verify the result without installing crypto tooling.
+- The read path is not just a trusted hosted API.
+- The wallet or passkey flow does not become a new lock-in.
+
+### Access Layer failure
+
+The participant cannot vote or verify unless the central operator provides a working website, pays gas for them, and tells them what the chain says. That reintroduces the operator as the trusted party.
+
+### Access Layer asks
+
+- Browser-native or embedded light-client verification.
+- Proof-carrying onchain UIs.
+- No-extension verification flows.
+- Passkey or one-time smart accounts.
+- Gas sponsorship based on ZK eligibility proofs.
+- Private voting or privacy-preserving participation.
+- Public fallback frontend.
+- Simple receipts proving what was submitted.
+- Verifiable result pages.
+
+### Non-discretionary sponsorship
+
+For non-financial use cases, sponsorship should not depend on the operator choosing whose transactions to pay for.
+
+Bad model:
+
+```text
+operator decides whose transactions to sponsor
+```
+
+Better model:
+
+```text
+anyone who proves eligibility gets sponsored automatically
+```
+
+Example:
+
+```text
+Sponsor transaction if:
+- user proves membership in the eligible set,
+- user has not already voted,
+- transaction calls the approved voting contract,
+- transaction stays within allowed gas limits.
+```
 
 
 ## Institutional ETH holder / DAT / ETF-like actor
@@ -376,6 +593,8 @@ Ethereum is a neutral global settlement and asset layer. For institutions, censo
 - Transaction path is not censored.
 - Treasury moves are not leaked before execution.
 - Dashboards and accounting tools are correct.
+- Institution can switch custody, staking, RPC, dashboard, and accounting providers.
+- Private transaction paths are available for sensitive treasury operations.
 
 ### Access Layer failure
 
@@ -386,6 +605,9 @@ The institution holds ETH but cannot independently verify, transact, stake, or e
 - Private transactions.
 - Proof-of-reserves tooling.
 - Signed operational frontends.
+- Multi-node verification.
+- Custodian and staking-provider exit standards.
+- Audit-ready access receipts.
 
 
 ## Bank / regulated financial institution
@@ -434,6 +656,7 @@ Ethereum can provide neutral programmable settlement. A bank may comply with loc
 - Private systems interoperate.
 - Vendors cannot lock the bank in.
 - Settlement cannot be blocked by one jurisdiction.
+- Selective disclosure can satisfy compliance without making all user activity public.
 
 ### Access Layer failure
 
@@ -445,11 +668,13 @@ The bank wants Ethereum settlement but are concerned about using it for client-f
 - Private read/write paths.
 - Auditable account delegation.
 - Oracle/data integrity guarantees.
+- Selective-disclosure compliance patterns.
+- Vendor exit standards.
 
 
 ## Dapp developer
 
-A developer builds Ethereum applications, wallets, SDKs, frontends, DeFi protocols, DAO tools, games, identity systems, or public-goods infrastructure.
+A developer builds Ethereum applications, wallets, SDKs, frontends, DeFi protocols, DAO tools, games, identity systems, non-financial systems, or public-goods infrastructure.
 
 Ethereum gives developers a shared open execution environment, composable contracts, public standards, and neutral settlement.
 
@@ -467,6 +692,7 @@ Ethereum gives developers a shared open execution environment, composable contra
 | Frontend | Vercel, IPFS/static hosting, CDN |
 | Metadata | Token lists, NFT metadata, chain config |
 | AI | Coding assistants, code generation tools |
+| Sponsorship | Bundlers, paymasters, relayers |
 
 
 ### Cores
@@ -497,10 +723,15 @@ Ethereum gives developers a shared open execution environment, composable contra
 - Token metadata is authentic.
 - Simulation results are correct.
 - AI-generated code is safe.
+- Bundler/paymaster behavior is not censoring users.
+- Non-financial participants can read/verify without wallet extensions or ETH.
+- Gas sponsorship is rule-based, not discretionary.
 
 ### Access Layer failure
 
 The dapp is non-custodial at the contract layer but centralized at the frontend, RPC, indexer, metadata, and transaction construction layers.
+
+For non-financial applications, the operator may be sophisticated, but participants may be one-time users with no wallet, no ETH, no node, and no ability to verify the chain unless the dapp provides a proof-carrying access path.
 
 ## Access Layer asks
 
@@ -514,6 +745,9 @@ The dapp is non-custodial at the contract layer but centralized at the frontend,
 - Onchain chain config registries.
 - Token metadata verification.
 - Local-first fallback mode.
+- Proof-carrying UI templates.
+- Non-discretionary gas sponsorship patterns.
+- AI-generated-code safety requirements.
 
 
 ## On-chain trader / DeFi power user
@@ -566,6 +800,8 @@ Ethereum gives this user open global financial markets without needing a broker,
 - Solver is honest or replaceable.
 - RPC does not leak strategy.
 - Transaction is not reordered or sandwiched.
+- Bridge/L2 exit path is usable during market stress.
+- Approval and delegation state is visible and revocable.
 
 ### Access Layer failure
 
@@ -576,6 +812,9 @@ The trader loses funds because the frontend, simulation, oracle, solver, indexer
 - Private execution paths.
 - Verifiable simulations through Transaction Assertions.
 - Oracle risk labeling.
+- Bridge/solver risk receipts.
+- Approval and delegation dashboards.
+- Multi-RPC fallback.
 
 
 ## Unbanked / underbanked user
@@ -627,10 +866,11 @@ Ethereum can provide stable money, remittances, online income, and payment acces
 - Recovery does not expose the account.
 - Public balance does not create robbery/extortion risk.
 - Off-ramp remains available.
+- Gas sponsorship or fee abstraction does not become a new censoring intermediary.
 
 ### Access Layer failure
 
-The user is pushed into custodial apps because self-custody is too hard, recovery is unsafe, and metadata is spoofable.
+The user is pushed into custodial apps because self-custody is too hard, recovery is unsafe, gas is confusing, and metadata is spoofable.
 
 
 ## Access Layer asks
@@ -638,6 +878,10 @@ The user is pushed into custodial apps because self-custody is too hard, recover
 - Low-resource wallet profile.
 - Recoverable self-custody.
 - Private balance display.
+- Stablecoin-native UX.
+- Verified token lists.
+- Safer gas sponsorship.
+- Local-language warnings.
 
 
 ## Small merchant in unstable economy
@@ -686,6 +930,8 @@ Ethereum gives the merchant access to global payments and stable assets when loc
 - Employee access is limited.
 - Public wallet does not reveal revenue.
 - Off-ramp is available.
+- Accounting exports do not leak sensitive business information.
+- Receive addresses can rotate without confusing customers.
 
 ### Access Layer failure
 
@@ -694,6 +940,11 @@ A public address exposes revenue, customers, suppliers and payroll to criminals 
 ### Access Layer asks
 
 - Merchant-safe wallet.
+- Rotating receive addresses.
+- Verified payment requests.
+- Employee spending limits.
+- Private invoice metadata.
+- QR substitution protection.
 
 
 ## Global freelancer
@@ -743,6 +994,8 @@ Ethereum enables global work, direct payment, public reputation, token governanc
 - Governance indexer is correct.
 - Delegate permissions do not persist unnoticed.
 - Tax tools do not get excessive wallet access.
+- Reputation and contribution records are portable if the DAO or platform fails.
+- Voting or eligibility proofs do not over-reveal identity.
 
 ### Access Layer failure
 
@@ -753,6 +1006,9 @@ One public wallet becomes a full dossier: income, votes, grants, politics, donat
 
 - Private payroll.
 - Portable identity and contribution records.
+- Selective reputation proofs.
+- Delegation dashboards.
+- Governance privacy.
 
 
 ## Humanitarian aid operator
@@ -800,6 +1056,8 @@ Ethereum can support direct aid distribution, reduce intermediary leakage, and p
 - Field devices are secure.
 - Merchant redemption does not leak recipient location.
 - Aid frontend remains available.
+- Gas sponsorship cannot selectively exclude eligible recipients.
+- Recipients can recover access despite lost phones, displacement, or shared devices.
 
 ### Access Layer failure
 
@@ -809,6 +1067,10 @@ A transparent aid system becomes a public map of vulnerable recipients.
 
 - Privacy-preserving aid distribution.
 - Plausible deniability.
+- Selective-disclosure eligibility.
+- Shared-device-safe wallets.
+- Non-discretionary sponsorship for eligible recipients.
+- Low-bandwidth modes.
 
 
 ## Home validator / solo staker
@@ -859,6 +1121,7 @@ Ethereum allows individuals to participate directly in consensus instead of rely
 - Home network remains available.
 - Validator keys are protected.
 - Slashing protections are correct.
+- The operator can switch clients, relays, and infrastructure without losing safety.
 
 ### Access Layer failure
 
@@ -869,6 +1132,8 @@ Validation centralizes because solo staking is too operationally complex, too ri
 - Easier home-staking setup.
 - Better validator key management.
 - Home-validator privacy improvements.
+- Client-switching tools.
+- Relay risk indicators.
 
 ## Corporate treasury / web3 startup
 
@@ -918,6 +1183,9 @@ Ethereum enables global corporate finance, programmable treasury control, transp
 - Simulation API is correct.
 - Signers understand what they sign.
 - Transactions does not leak sensitive information.
+- Payroll, runway, vendors, and strategy are not exposed by default.
+- Signer and approval state is visible and revocable.
+- The company can operate through alternate frontends if the main UI is compromised.
 
 ### Access Layer failure
 
@@ -930,6 +1198,8 @@ A compromised frontend, bad approval, signer mistake, or false simulation drains
 - Policy-based multisig.
 - Privacy.
 - Local transaction simulation.
+- Approval and delegation dashboards.
+- Payroll privacy.
 
 
 ## AI-delegating user
@@ -947,9 +1217,9 @@ Ethereum can allow agents to act under enforceable user-owned rules rather than 
 | Device | Laptop or mobile |
 | OS | macOS, Windows, iOS, Android |
 | AI | External model, local model |
-| Wallet | Direct connection to the chain without browser |
-| Delegation | Spending limits, time limits, contract limits |
-| RPC | Agent-selected unless provided through ethereum crops skills.md |
+| Wallet | Wallet policy engine, smart account, passkey wallet, hardware approval for high-risk actions |
+| Delegation | Spending limits, time limits, contract limits, session keys |
+| RPC | Agent-selected unless constrained by CROPS policy |
 | Recovery | Human override, revocation, emergency lock |
 
 ## Cores
@@ -978,6 +1248,9 @@ Ethereum can allow agents to act under enforceable user-owned rules rather than 
 - Agent cannot exceed permissions.
 - Agent cannot be prompt-injected into malicious actions.
 - User understands what authority was delegated.
+- The wallet, not the LLM, is the authority.
+- Revocation works immediately.
+- AI routing does not silently default to centralized or censoring infrastructure.
 
 ## Access Layer failure
 
@@ -989,3 +1262,7 @@ AI makes Ethereum easier to use but silently centralizes decision-making, routin
 - Local/open model options.
 - Human approval thresholds.
 - Prompt-injection-resistant transaction flows.
+- Wallet-native policy engine.
+- Agent permission receipts.
+- Revocation dashboard.
+- Agent audit logs.
