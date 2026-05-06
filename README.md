@@ -31,85 +31,30 @@ device
 
 ## Personas
 [AI delegating user](#AI-delegating-user)
-[Average Ethereum user](#Average-Ethereum-user)
 [Cypherpunk sovereign user](#Cypherpunk-sovereign-user)
-[Journalist in oppressed country](#Journalist-in-oppressed-country)
-[Journalist in western country](#Journalist-in-western-country)
-[NGO / open-source foundation worker](#NGO--open-source-foundation-worker)
+[High-risk journalist / human-rights user](#High-risk-journalist--human-rights-user)
+[Civil-society / humanitarian operator](#Civil-society--humanitarian-operator)
 [Non-financial issuer / operator](#Non-financial-issuer--operator)
 [Non-financial participant / verifier](#Non-financial-participant--verifier)
-[Institutional ETH holder / DAT / ETF-like actor](#Institutional-ETH-holder--DAT--ETF-like-actor)
-[Bank / regulated financial institution](#Bank--regulated-financial-institution)
-[Dapp developer](#Dapp-developer)
-[On-chain trader / DeFi power user](#On-chain-trader--DeFi-power-user)
-[Unbanked / underbanked user](#Unbanked--underbanked-user)
-[Small merchant in unstable economy](#Small-merchant-in-unstable-economy)
-[Global Freelancer](#Global-freelancer)
-[Humanitarian aid operator](#Humanitarian-aid-operator)
+[Regulated institution / bank / DAT](#Regulated-institution--bank--DAT)
+[Dapp / access-layer developer](#Dapp--access-layer-developer)
+[DeFi power user / onchain trader](#DeFi-power-user--onchain-trader)
+[Everyday financial-access user](#Everyday-financial-access-user)
 [Home validator / solo staker](#Home-validator--solo-staker)
-[Corporate treasury / web3 startup](#Corporate-treasury--web3-startup)
 
 
-## Average Ethereum user
+## Variants covered inside personas
 
-The average user is aware they are using Ethereum, but is unaware that they are at the same time depending on a long string of supply chain intermediaries.
-
-Ethereum protocol is decentralized, but the user's path is centralized at nearly every access point.
-
-### Access stack
-
-| Layer | Typical dependency |
-|---|---|
-| Device | iPhone, Android, laptop |
-| OS | iOS, Android, macOS, Windows |
-| Network | ISP, mobile carrier, Wi-Fi |
-| App/browser | Wallet app, dapp frontend, in-app browser |
-| Wallet | Browser wallet, mobile wallet, embedded wallet |
-| RPC | Default external RPC |
-| Data | Indexer, explorer, token list, price API |
-| Meta layer | DNS, CDN, frontend hosting, chain config, simulation API |
-| Chain | L1, L2, bridge, contract |
-| Recovery | Email, seed phrase, cloud backup, social recovery |
-
-### CROPS dependency
-
-| Property | Importance |
-|---|---:|
-| Censorship resistance | 4 |
-| Open source | 3 |
-| Privacy | 4 |
-| Security | 5 |
-
-### Hidden trust assumptions
-
-- The wallet is honest.
-- The RPC is honest and available.
-- The frontend is not compromised.
-- DNS/CDN serves the right code.
-- The indexer shows correct data.
-- Token metadata is not spoofed.
-- The simulation API is correct.
-- The L2 sequencer includes the transaction.
-- The recovery provider cannot capture the account.
-- The user can exit if the app, frontend, RPC, L2, or recovery provider fails.
-
-### Access Layer failure
-
-The user thinks they are using Ethereum directly, but their practical path depends on centralized RPCs, hosted frontends, token metadata, indexers, simulation APIs, wallet defaults, app stores, and recovery providers.
-
-### Access Layer asks
-
-- CROPS access receipt.
-- Wallet-visible trust assumptions.
-- RPC portability.
-- Private reads.
-- Verifiable frontends.
-- Verified metadata.
-- Clear-signing and local simulation.
-- Credible recovery and exit paths.
-
-
-
+- Western journalist
+- NGO / open-source foundation worker
+- Humanitarian aid operator
+- Institutional ETH holder
+- Bank
+- Corporate treasury
+- Unbanked user
+- Small merchant
+- Global freelancer
+- DAO contributor
 
 
 ## Cypherpunk sovereign user
@@ -183,25 +128,27 @@ Even if the user runs their own node, CROPS can still fail through compromised d
 - Strong account portability and credible exits.
 
 
-## Journalist in oppressed country
+## High-risk journalist / human-rights user
 
-A journalist who investigates state violence, corruption, war crimes, or election fraud. They face surveillance, banking censorship, device seizure, border search, source exposure, and physical risk.
+A journalist, activist, researcher, human-rights lawyer, or dissident investigates state violence, corruption, war crimes, election fraud, sanctions abuse, or institutional wrongdoing. They may face surveillance, banking censorship, device seizure, border search, source exposure, and physical risk.
 
-Ethereum can provide funding, emergency savings, censorship-resistant payments, and provenance tools when local banks and media infrastructure are compromised.
+Ethereum can provide funding, emergency savings, censorship-resistant payments, source payments, document timestamping, provenance tools, public-interest grants, and censorship-resistant publication infrastructure when local banks, media infrastructure, or publishing platforms are compromised.
+
+This includes journalists in oppressed countries and journalists in western countries. The physical risk may differ, but both need source protection, donor privacy, legal resilience, and public provenance.
 
 ### Access stack
 
 | Layer | Likely setup |
 |---|---|
-| Computer | Cheap laptop, sometimes shared or second-hand |
-| Desktop OS | Tails, Ubuntu, Windows, Qubes if advanced |
-| Mobile | Android phone, ideally GrapheneOS if available |
-| Network | Censored mobile ISP, public Wi-Fi, Tor bridges, VPN |
-| Browser | Tor Browser |
-| Wallet | Mobile wallet, hidden wallet, emergency wallet |
+| Computer | Cheap laptop, second-hand laptop, MacBook, Windows laptop, or Linux laptop |
+| Desktop OS | Tails, Ubuntu, Windows, Qubes if advanced, macOS |
+| Mobile | Android phone, ideally GrapheneOS if available, or iPhone |
+| Network | Censored mobile ISP, public Wi-Fi, newsroom network, home ISP, Tor bridges, VPN |
+| Browser | Tor Browser, Firefox, Chrome |
+| Wallet | Mobile wallet, hidden wallet, emergency wallet, hardware wallet, donation wallet |
 | RPC | Default RPC, ideally private RPC or Tor-compatible route |
 | Frontend | Donation page, wallet app, stablecoin app, publishing/provenance page |
-| Recovery | Memorized backup, trusted foreign contact, split recovery |
+| Recovery | Memorized backup, trusted foreign contact, split recovery, newsroom process |
 
 ### Cores
 
@@ -209,9 +156,9 @@ Ethereum can provide funding, emergency savings, censorship-resistant payments, 
 |---|---|
 | Read | Check funds without revealing IP, location, or wallet graph |
 | Write | Receive and move funds even under censorship |
-| Prove | Prove authorship or eligibility without revealing legal identity |
-| Delegate | Allow emergency recovery without surrendering funds |
-| Exit | Recover if phone, wallet, ISP, app store, or country becomes hostile |
+| Prove | Prove authorship, timestamp documents, or prove eligibility without revealing legal identity |
+| Delegate | Allow emergency recovery or newsroom finance/legal support without surrendering funds |
+| Exit | Recover if phone, wallet, ISP, app store, country, or publication infrastructure becomes hostile |
 
 ### CROPS dependency
 
@@ -229,13 +176,15 @@ Ethereum can provide funding, emergency savings, censorship-resistant payments, 
 - Donation frontend is not compromised.
 - Wallet notifications do not expose activity.
 - Public address reuse does not expose donors/sources.
+- Transaction history does not reveal sources.
 - Recovery helpers cannot steal funds.
 - Token metadata and stablecoin identity are authentic.
 - Publishing/provenance tools do not expose sources.
+- Donation, grant, or legal-defense pages can be migrated if pressured or censored.
 
 ### Access Layer failure
 
-The journalist receives funds but exposes their donors, sources, location, or escape route through RPC logs, public address reuse, notifications, exchange links, browser metadata, or device seizure.
+The journalist receives funds but exposes their donors, sources, location, travel, subscriptions, legal-defense funding, or escape route through RPC logs, public address reuse, notifications, exchange links, browser metadata, or device seizure.
 
 ### Access Layer asks
 
@@ -249,109 +198,53 @@ The journalist receives funds but exposes their donors, sources, location, or es
     - Tor-native transaction submission.
 - Source-safe payment playbooks.
 - Signed donation and publishing frontends.
-- Plausible-deniability tooling.
-
-
-## Journalist in western country
-
-A journalist in a democratic country investigates governments, corporations, surveillance vendors, corruption, or financial crime. They need source protection, donor privacy, legal resilience, and public provenance.
-
-Ethereum can support independent funding, source payments, document timestamping, provenance, public-interest grants, and censorship-resistant publication infrastructure.
-
-### Access stack
-
-| Layer | Likely setup |
-|---|---|
-| Computer | MacBook, Windows laptop, Linux laptop |
-| OS | macOS, Windows, Ubuntu |
-| Mobile | iPhone or Android |
-| Network | Newsroom network, home ISP, mobile data, VPN |
-| Browser | Firefox, Chrome, Tor Browser |
-| Wallet | Hardware wallet, browser wallet, donation wallet |
-| RPC | Wallet default |
-| Frontend | Donation site, publishing site, DAO/grant frontend |
-| Recovery | Hardware-wallet backup, newsroom process |
-
-### Cores
-
-| Verb | Requirement |
-|---|---|
-| Read | Monitor funds without linking all activity |
-| Write | Refund/Pay sources or contributors safely |
-| Prove | Timestamp documents or prove provenance |
-| Delegate | Let newsroom finance/legal staff manage funds |
-| Exit | Rotate wallets and migrate donation infrastructure |
-
-### CROPS dependency
-
-| Property | Importance |
-|---|---:|
-| Censorship resistance | 3 |
-| Open source | 4 |
-| Privacy | 5 |
-| Security | 5 |
-
-### Hidden trust assumptions
-
-- Frontends are authentic.
-- Donor graph is not trivially exposed.
-- Wallet does not merge identities.
-- RPC/indexer does not leak sensitive lookups.
-- Hosted publishing/donation infrastructure remains available.
-- Transaction history does not reveal sources.
-- Document timestamping/provenance does not reveal more than intended.
-- Donation, grant, or legal-defense pages can be migrated if pressured or censored.
-
-### Access Layer failure
-
-A public donation address becomes a surveillance endpoint that reveals donors, sources, travel, subscriptions, legal-defense funding, and operational behavior.
-
-### Access Layer asks
-
-- Source-safe payment playbooks.
-- Signed donation frontends.
 - Wallet identity separation.
 - Private donor flows.
 - Provenance tools with selective disclosure.
+- Plausible-deniability tooling.
 
 
-## NGO / open-source foundation worker
+## Civil-society / humanitarian operator
 
-An NGO, civil-liberties group, or open-source foundation receives donations, sends grants, funds public goods, and protects vulnerable recipients.
+An NGO, civil-liberties group, open-source foundation, humanitarian organization, or public-goods fund receives donations, sends grants, distributes aid, and protects vulnerable recipients.
 
-Ethereum enables global grants, public-goods funding, transparent treasury management, and permissionless coordination.
+Ethereum enables global grants, public-goods funding, transparent treasury management, direct aid distribution, reduced intermediary leakage, and permissionless coordination.
+
+This includes NGO / open-source foundation workers and humanitarian aid operators.
 
 ### Access stack
 
 | Layer | Likely setup |
 |---|---|
-| Computer | MacBook, ThinkPad |
+| Computer | MacBook, ThinkPad, managed NGO laptops |
 | OS | macOS, Ubuntu, Arch, Qubes |
-| Mobile | iPhone or Android |
-| Network | Office ISP, corporate VPN |
+| Mobile | iPhone or Android; Android devices for field teams |
+| Network | Office ISP, corporate VPN, mobile networks, starlink, VPN |
 | Browser | Chrome, Firefox |
-| Wallet | Safe multisig, hardware signers |
-| RPC | Public RPC, sometimes own node |
-| Frontend | Safe UI, grant dashboard, DAO tools |
+| Wallet | Safe multisig, hardware signers, smart accounts, voucher wallets, custodial-lite wallets |
+| RPC | Public RPC, managed RPC with fallback, sometimes own node |
+| Frontend | Safe UI, grant dashboard, DAO tools, aid dashboard, merchant redemption app |
 | Data | Indexers, accounting exports, grant databases |
+| Identity | Minimal identity, selective disclosure |
+| Assets | Stablecoins, vouchers, tokenized aid credits |
 
 ### Cores
 
 | Verb | Requirement |
 |---|---|
-| Read | Monitor treasury and grant status |
-| Write | Send grants globally |
-| Prove | Prove fund usage or grant milestones |
-| Delegate | Let staff sign within limits |
-| Exit | Rotate signers, migrate treasury, change frontends/RPCs |
+| Read | Monitor treasury, grants, and aid delivery without exposing recipients |
+| Write | Send grants or aid globally despite banking failure |
+| Prove | Prove fund usage, grant milestones, eligibility, and delivery privately |
+| Delegate | Let staff, signers, or field workers act within limits |
+| Exit | Rotate signers, migrate treasury, change frontends/RPCs, continue if vendor, government, or network blocks access |
 
 ### CROPS dependency
 
 | Property | Importance |
 |---|---:|
-| Censorship resistance | 4 |
+| Censorship resistance | 5 |
 | Open source | 5 |
-| Privacy | 4 |
+| Privacy | 5 |
 | Security | 5 |
 
 ### Hidden trust assumptions
@@ -364,10 +257,19 @@ Ethereum enables global grants, public-goods funding, transparent treasury manag
 - Grant dashboards do not expose vulnerable recipients.
 - Donations, grants, and public reporting do not collapse recipient privacy.
 - Alternative frontends and RPCs exist if the main provider disappears.
+- Recipient wallets are not public target lists.
+- Eligibility proofs do not expose identity.
+- Field devices are secure.
+- Merchant redemption does not leak recipient location.
+- Aid frontend remains available.
+- Gas sponsorship cannot selectively exclude eligible recipients.
+- Recipients can recover access despite lost phones, displacement, or shared devices.
 
 ### Access Layer failure
 
-The NGO may experience compromised frontends or exposes recipients through public grant flows.
+The organization may experience compromised frontends or expose recipients through public grant or aid flows.
+
+A transparent aid system can become a public map of vulnerable recipients.
 
 ### Access Layer asks
 
@@ -377,6 +279,12 @@ The NGO may experience compromised frontends or exposes recipients through publi
 - Public transparency with private recipients.
 - Recipient-risk threat models.
 - Private grant disbursement patterns.
+- Privacy-preserving aid distribution.
+- Plausible deniability.
+- Selective-disclosure eligibility.
+- Shared-device-safe wallets.
+- Non-discretionary sponsorship for eligible recipients.
+- Low-bandwidth modes.
 
 
 ## Non-financial issuer / operator
@@ -547,97 +455,39 @@ Sponsor transaction if:
 ```
 
 
-## Institutional ETH holder / DAT / ETF-like actor
+## Regulated institution / bank / DAT
 
-A regulated or semi-regulated institution holds ETH directly or through a product. This includes ETH treasury companies, digital asset treasury firms, funds, custodians, and ETF-like structures.
+A regulated or semi-regulated institution uses Ethereum for ETH exposure, custody, staking, tokenized deposits, stablecoin settlement, securities settlement, collateral movement, client wallet services, or treasury operations.
 
 Ethereum is a neutral global settlement and asset layer. For institutions, censorship resistance means settlement assurance and protection from single-jurisdiction capture.
+
+This includes institutional ETH holders, DATs, ETF-like actors, banks, corporate treasury teams, custodians, and web3 startup treasuries.
 
 ### Access stack
 
 | Layer | Likely setup |
 |---|---|
 | Computer | Managed corporate laptops |
-| OS | Windows or macOS |
-| Network | Corporate VPN, private networks, cloud VPC |
-| Wallet | Custodian, MPC, HSM, multisig |
-| RPC/node | Institutional node provider, private nodes |
-| Frontend | Custody dashboard, staking dashboard |
-| Data | Accounting systems, compliance tools, indexers |
-| Recovery | Legal custody process, operational controls |
-
-### Cores
-
-| Verb | Requirement |
-|---|---|
-| Read | Independently verify holdings, staking, and settlement |
-| Write | Move funds under strict policy |
-| Prove | Prove reserves, custody, or accounting status |
-| Delegate | Delegate custody/staking within enforceable limits |
-| Exit | Change custodian, staking provider, RPC, node provider, or execution path |
-
-### CROPS dependency
-
-| Property | Importance |
-|---|---:|
-| Censorship resistance | 4 |
-| Open source | 4 |
-| Privacy | 4 |
-| Security | 5 |
-
-### Hidden trust assumptions
-
-- Custodian remains solvent and honest.
-- Node provider gives correct state.
-- Staking provider does not centralize risk.
-- Transaction path is not censored.
-- Treasury moves are not leaked before execution.
-- Dashboards and accounting tools are correct.
-- Institution can switch custody, staking, RPC, dashboard, and accounting providers.
-- Private transaction paths are available for sensitive treasury operations.
-
-### Access Layer failure
-
-The institution holds ETH but cannot independently verify, transact, stake, or exit because operations depend on one custodian, one node provider, one dashboard, or one jurisdiction.
-
-### Access Layer asks
-
-- Private transactions.
-- Proof-of-reserves tooling.
-- Signed operational frontends.
-- Multi-node verification.
-- Custodian and staking-provider exit standards.
-- Audit-ready access receipts.
-
-
-## Bank / regulated financial institution
-
-A bank wants tokenized deposits, stablecoin settlement, securities settlement, collateral movement, client wallet services, or private institutional flows.
-
-Ethereum can provide neutral programmable settlement. A bank may comply with local regulation while still needing protection from foreign censorship, infrastructure capture, and client-data exposure.
-
-### Access stack
-
-| Layer | Likely setup |
-|---|---|
 | Devices | Enterprise-managed laptops and phones |
-| OS | Windows/macOS enterprise, iOS |
-| Network | Private network, secure datacenters, cloud VPC |
-| Wallet | HSM, MPC, policy engine |
-| RPC/node | Own nodes, private node providers |
+| OS | Windows or macOS, Windows/macOS enterprise, iOS |
+| Network | Corporate VPN, private networks, secure datacenters, cloud VPC |
+| Wallet | Custodian, MPC, HSM, multisig, policy engine |
+| RPC/node | Institutional node provider, private nodes, own nodes |
 | Privacy | Selective disclosure, ZK proofs, private ledgers |
-| Data | Oracles, compliance systems, audit systems |
-| Recovery | Institutional controls, dual approval, audit logs |
+| Frontend | Custody dashboard, staking dashboard, treasury dashboard, Safe |
+| Data | Accounting systems, compliance tools, indexers, oracles, audit systems |
+| Recovery | Legal custody process, operational controls, dual approval, audit logs |
+| Controls | Signer roles, spending limits, simulations |
 
 ### Cores
 
 | Verb | Requirement |
 |---|---|
-| Read | Verify settlement without leaking client activity |
-| Write | Settle without foreign or vendor censorship |
-| Prove | Prove compliance without total surveillance |
-| Delegate | Assign roles across custody, compliance, treasury |
-| Exit | Switch vendors, privacy systems, custodians, and networks |
+| Read | Independently verify holdings, staking, settlement, reserves, approvals, payroll, liabilities, and client activity |
+| Write | Move funds, settle transactions, pay employees/vendors, and execute governance under strict policy |
+| Prove | Prove reserves, custody, solvency, compliance, vesting, payments, or accounting status |
+| Delegate | Delegate custody, staking, finance, compliance, treasury, and signer roles within enforceable limits |
+| Exit | Change custodian, staking provider, RPC, node provider, privacy system, vendors, frontends, or execution path |
 
 ### CROPS dependency
 
@@ -650,29 +500,59 @@ Ethereum can provide neutral programmable settlement. A bank may comply with loc
 
 ### Hidden trust assumptions
 
+- Custodian remains solvent and honest.
+- Node provider gives correct state.
+- Staking provider does not centralize risk.
+- Transaction path is not censored.
+- Treasury moves are not leaked before execution.
+- Dashboards and accounting tools are correct.
+- Institution can switch custody, staking, RPC, dashboard, and accounting providers.
+- Private transaction paths are available for sensitive treasury operations.
 - Client flows are not publicly exposed.
 - Compliance tools do not become surveillance defaults.
 - Oracles/data feeds are correct.
 - Private systems interoperate.
-- Vendors cannot lock the bank in.
+- Vendors cannot lock the institution in.
 - Settlement cannot be blocked by one jurisdiction.
 - Selective disclosure can satisfy compliance without making all user activity public.
+- Safe frontend is authentic.
+- Transaction builder is safe.
+- Simulation API is correct.
+- Signers understand what they sign.
+- Payroll, runway, vendors, and strategy are not exposed by default.
+- Signer and approval state is visible and revocable.
 
 ### Access Layer failure
 
-The bank wants Ethereum settlement but are concerned about using it for client-facing flows because privacy is inadequate.
+The institution holds or uses ETH but cannot independently verify, transact, stake, settle, or exit because operations depend on one custodian, one node provider, one dashboard, one staking provider, one compliance vendor, one frontend, or one jurisdiction.
+
+The bank wants Ethereum settlement but is concerned about using it for client-facing flows because privacy is inadequate.
+
+A compromised frontend, bad approval, signer mistake, or false simulation can drain an organizational treasury.
 
 ### Access Layer asks
 
+- Private transactions.
+- Proof-of-reserves tooling.
+- Signed operational frontends.
+- Multi-node verification.
+- Custodian and staking-provider exit standards.
+- Audit-ready access receipts.
 - Institutional privacy libraries.
 - Private read/write paths.
 - Auditable account delegation.
 - Oracle/data integrity guarantees.
 - Selective-disclosure compliance patterns.
 - Vendor exit standards.
+- Verifiable treasury frontends.
+- Clear-signing for multisigs.
+- Policy-based multisig.
+- Local transaction simulation.
+- Approval and delegation dashboards.
+- Payroll privacy.
 
 
-## Dapp developer
+## Dapp / access-layer developer
 
 A developer builds Ethereum applications, wallets, SDKs, frontends, DeFi protocols, DAO tools, games, identity systems, non-financial systems, or public-goods infrastructure.
 
@@ -693,7 +573,6 @@ Ethereum gives developers a shared open execution environment, composable contra
 | Metadata | Token lists, NFT metadata, chain config |
 | AI | Coding assistants, code generation tools |
 | Sponsorship | Bundlers, paymasters, relayers |
-
 
 ### Cores
 
@@ -750,7 +629,7 @@ For non-financial applications, the operator may be sophisticated, but participa
 - AI-generated-code safety requirements.
 
 
-## On-chain trader / DeFi power user
+## DeFi power user / onchain trader
 
 A user trades assets, provides liquidity, borrows, lends, manages collateral, uses perps, bridges assets, and optimizes execution.
 
@@ -769,7 +648,6 @@ Ethereum gives this user open global financial markets without needing a broker,
 | Data | Indexers, portfolio trackers, price APIs |
 | Execution | Aggregators, solvers, intents, private mempool |
 | Frontend | DeFi apps, bridge UIs, analytics dashboards |
-
 
 ### Cores
 
@@ -817,24 +695,32 @@ The trader loses funds because the frontend, simulation, oracle, solver, indexer
 - Multi-RPC fallback.
 
 
-## Unbanked / underbanked user
+## Everyday financial-access user
 
-A person cannot easily access banking due to geography, documentation, migration status, discrimination, poverty, currency instability, or weak financial infrastructure.
+A person, worker, contributor, or small business uses Ethereum because ordinary financial infrastructure is unavailable, expensive, unstable, discriminatory, or politically controlled.
 
-Ethereum can provide stable money, remittances, online income, and payment access without a bank account.
+Ethereum can provide stable money, remittances, online income, direct payment, public reputation, token governance, merchant payments, and payment access without needing a bank account or employer <> bank dependence.
+
+This includes unbanked users, underbanked users, small merchants, global freelancers, DAO contributors, migrant workers, and people living in high-inflation or capital-controlled economies.
 
 ### Access stack
 
 | Layer | Likely setup |
 |---|---|
-| Computer | Often none |
-| Mobile | Low/mid-range Android |
-| OS | Android |
-| Network | Prepaid mobile data, unstable Wi-Fi |
-| Browser | Chrome mobile or in-app browser |
-| Wallet | Mobile wallet, embedded wallet, exchange wallet |
+| Computer | Often none; basic Windows laptop, Android tablet, MacBook, or Linux laptop |
+| Mobile | Low/mid-range Android, Android phone, iPhone |
+| OS | Android, iOS, Windows, macOS, Ubuntu |
+| Network | Prepaid mobile data, unstable Wi-Fi, local ISP, coworking Wi-Fi, VPN |
+| Browser | Chrome mobile, in-app browser, Chrome, Brave |
+| Wallet | Mobile wallet, embedded wallet, exchange wallet, MetaMask, Rabby, Safe, hardware wallet |
 | RPC | Wallet default |
 | Assets | Stablecoins, small ETH/gas balance |
+| Metadata | Token lists, price APIs, chain config |
+| Accounting | Spreadsheet, local POS, export tool |
+| Employees | Shared access, role-based payment handling |
+| Identity | ENS, GitHub, Discord, Farcaster, attestations |
+| Payroll | DAO tools, Safe, streams, grants |
+| Data | DAO dashboards, governance indexers |
 | Recovery | Screenshots, cloud backups, trusted friend |
 | Off-ramp | P2P, local agent, exchange, merchant |
 
@@ -842,18 +728,18 @@ Ethereum can provide stable money, remittances, online income, and payment acces
 
 | Verb | Requirement |
 |---|---|
-| Read | Check balances cheaply and privately |
-| Write | Send and receive low-cost payments |
-| Prove | Prove payment, work, eligibility, or reputation |
-| Delegate | Let trusted helpers assist without custody |
-| Exit | Recover account and move funds if provider fails |
+| Read | Check balances, settlement, payments, income, votes, claims, vesting, reputation, and exchange rates cheaply and privately |
+| Write | Send and receive low-cost payments, pay suppliers/employees, vote, claim, transfer, swap, bridge |
+| Prove | Prove payment, work, credentials, eligibility, invoices, receipts, or reputation |
+| Delegate | Let trusted helpers, employees, or delegates assist without custody |
+| Exit | Recover account, move funds, revoke permissions, move identity/reputation, and leave providers or DAOs if they fail |
 
 ### CROPS dependency
 
 | Property | Importance |
 |---|---:|
 | Censorship resistance | 5 |
-| Open source | 3 |
+| Open source | 4 |
 | Privacy | 4 |
 | Security | 5 |
 
@@ -867,127 +753,12 @@ Ethereum can provide stable money, remittances, online income, and payment acces
 - Public balance does not create robbery/extortion risk.
 - Off-ramp remains available.
 - Gas sponsorship or fee abstraction does not become a new censoring intermediary.
-
-### Access Layer failure
-
-The user is pushed into custodial apps because self-custody is too hard, recovery is unsafe, gas is confusing, and metadata is spoofable.
-
-
-## Access Layer asks
-
-- Low-resource wallet profile.
-- Recoverable self-custody.
-- Private balance display.
-- Stablecoin-native UX.
-- Verified token lists.
-- Safer gas sponsorship.
-- Local-language warnings.
-
-
-## Small merchant in unstable economy
-
-A small business owner in a high-inflation, capital-controlled, or banking-constrained economy accepts stablecoins, pays suppliers, and preserves working capital.
-
-Ethereum gives the merchant access to global payments and stable assets when local banking is unreliable or politically controlled.
-
-### Access stack
-
-| Layer | Likely setup |
-|---|---|
-| Computer | Basic Windows laptop or Android tablet |
-| Mobile | Android phone |
-| Network | Local ISP, mobile data |
-| Browser | Chrome |
-| Wallet | Mobile stablecoin wallet, exchange wallet |
-| Metadata | Token lists, price APIs |
-| Accounting | Spreadsheet, local POS, export tool |
-| Employees | Shared access, role-based payment handling |
-
-### Cores
-
-| Verb | Requirement |
-|---|---|
-| Read | Confirm settlement and balances |
-| Write | Pay suppliers and employees |
-| Prove | Produce invoices, receipts, tax/accounting records |
-| Delegate | Let employees receive payments with limits |
-| Exit | Move funds if wallet, exchange, or government blocks access |
-
-### CROPS dependency
-
-| Property | Importance |
-|---|---:|
-| Censorship resistance | 5 |
-| Open source | 3 |
-| Privacy | 4 |
-| Security | 5 |
-
-### Hidden trust assumptions
-
 - QR code is correct.
-- Token is authentic.
 - Price feed is correct.
 - Employee access is limited.
 - Public wallet does not reveal revenue.
-- Off-ramp is available.
 - Accounting exports do not leak sensitive business information.
 - Receive addresses can rotate without confusing customers.
-
-### Access Layer failure
-
-A public address exposes revenue, customers, suppliers and payroll to criminals or competitors
-
-### Access Layer asks
-
-- Merchant-safe wallet.
-- Rotating receive addresses.
-- Verified payment requests.
-- Employee spending limits.
-- Private invoice metadata.
-- QR substitution protection.
-
-
-## Global freelancer
-
-A global worker gets paid by DAOs, open-source projects, crypto startups, or online communities. They use wallets for income, reputation, governance, and identity.
-
-Ethereum enables global work, direct payment, public reputation, token governance, and coordination without employer <> bank dependence.
-
-### Access stack
-
-| Layer | Likely setup |
-|---|---|
-| Computer | MacBook or Linux laptop |
-| OS | macOS, Ubuntu |
-| Network | Home ISP, coworking Wi-Fi, VPN |
-| Browser | Chrome, Brave |
-| Wallet | MetaMask, Rabby, Safe, hardware wallet |
-| Identity | ENS, GitHub, Discord, Farcaster, attestations |
-| Payroll | DAO tools, Safe, streams, grants |
-| Data | DAO dashboards, governance indexers |
-
-
-### Core verbs
-
-| Verb | Requirement |
-|---|---|
-| Read | Track income, votes, claims, vesting, reputation |
-| Write | Vote, claim, transfer, swap, bridge |
-| Prove | Prove work, credentials, eligibility |
-| Delegate | Delegate votes or payment authority |
-| Exit | Leave DAO, revoke permissions, move identity/reputation |
-
-### CROPS dependency
-
-| Property | Importance |
-|---|---:|
-| Censorship resistance | 4 |
-| Open source | 5 |
-| Privacy | 4 |
-| Security | 4 |
-
-### Hidden trust assumptions
-
 - DAO frontend is safe.
 - Payroll data does not expose personal finances.
 - ENS identity does not link all activity.
@@ -999,78 +770,32 @@ Ethereum enables global work, direct payment, public reputation, token governanc
 
 ### Access Layer failure
 
+The user is pushed into custodial apps because self-custody is too hard, recovery is unsafe, gas is confusing, and metadata is spoofable.
+
+A public address exposes revenue, customers, suppliers and payroll to criminals or competitors.
+
 One public wallet becomes a full dossier: income, votes, grants, politics, donations, spending, savings, and social graph.
 
+## Access Layer asks
 
-### Access Layer asks
-
+- Low-resource wallet profile.
+- Recoverable self-custody.
+- Private balance display.
+- Stablecoin-native UX.
+- Verified token lists.
+- Safer gas sponsorship.
+- Local-language warnings.
+- Merchant-safe wallet.
+- Rotating receive addresses.
+- Verified payment requests.
+- Employee spending limits.
+- Private invoice metadata.
+- QR substitution protection.
 - Private payroll.
 - Portable identity and contribution records.
 - Selective reputation proofs.
 - Delegation dashboards.
 - Governance privacy.
-
-
-## Humanitarian aid operator
-
-An aid organization distributes money, vouchers, or goods in a conflict zone, refugee context, disaster zone, or area with broken banking infrastructure.
-
-Ethereum can support direct aid distribution, reduce intermediary leakage, and provide verifiable donor reporting.
-
-### Access stack
-
-| Layer | Likely setup |
-|---|---|
-| Computer | Managed NGO laptops |
-| Mobile | Android devices for field teams |
-| Network | Mobile networks, starlink, VPN |
-| Wallet | Smart accounts, voucher wallets, custodial-lite wallets |
-| Identity | Minimal identity, selective disclosure |
-| RPC | Managed RPC with fallback |
-| Frontend | Aid dashboard, merchant redemption app |
-| Assets | Stablecoins, vouchers, tokenized aid credits |
-
-### Cores
-
-| Verb | Requirement |
-|---|---|
-| Read | Verify aid delivery without exposing recipients |
-| Write | Send aid despite banking failure |
-| Prove | Prove eligibility and delivery privately |
-| Delegate | Let field workers distribute within limits |
-| Exit | Continue if vendor, government, or network blocks access |
-
-### CROPS dependency
-
-| Property | Importance |
-|---|---:|
-| Censorship resistance | 5 |
-| Open source | 4 |
-| Privacy | 5 |
-| Security | 5 |
-
-### Hidden trust assumptions
-
-- Recipient wallets are not public target lists.
-- Eligibility proofs do not expose identity.
-- Field devices are secure.
-- Merchant redemption does not leak recipient location.
-- Aid frontend remains available.
-- Gas sponsorship cannot selectively exclude eligible recipients.
-- Recipients can recover access despite lost phones, displacement, or shared devices.
-
-### Access Layer failure
-
-A transparent aid system becomes a public map of vulnerable recipients.
-
-### Access Layer asks
-
-- Privacy-preserving aid distribution.
-- Plausible deniability.
-- Selective-disclosure eligibility.
-- Shared-device-safe wallets.
-- Non-discretionary sponsorship for eligible recipients.
-- Low-bandwidth modes.
 
 
 ## Home validator / solo staker
@@ -1092,7 +817,6 @@ Ethereum allows individuals to participate directly in consensus instead of rely
 | Wallet | Cold withdrawal keys, validator signing keys |
 | Monitoring | Grafana, Prometheus, alerts |
 | Security | Firewall, SSH hardening, backups |
-
 
 ### Cores
 
@@ -1134,72 +858,6 @@ Validation centralizes because solo staking is too operationally complex, too ri
 - Home-validator privacy improvements.
 - Client-switching tools.
 - Relay risk indicators.
-
-## Corporate treasury / web3 startup
-
-### Scenario
-
-A crypto-native company manages runway, payroll, grants, vendors, protocol revenue, token treasury, governance, and liquidity.
-
-Ethereum enables global corporate finance, programmable treasury control, transparent governance, and direct settlement.
-
-### Access stack
-
-| Layer | Likely setup |
-|---|---|
-| Computer | Managed MacBooks |
-| OS | macOS, Windows |
-| Network | Office/home ISP, VPN |
-| Browser | Brave, Chrome, Firefox |
-| Wallet | Safe multisig, hardware wallets |
-| RPC | Default RPC |
-| Frontend | Safe, treasury dashboard, DAO tools |
-| Data | Accounting, indexers, approval dashboards |
-| Controls | Signer roles, spending limits, simulations |
-
-## Cores
-
-| Verb | Requirement |
-|---|---|
-| Read | Monitor balances, approvals, payroll, liabilities |
-| Write | Pay employees/vendors and execute governance |
-| Prove | Prove solvency, vesting, payments, audit status |
-| Delegate | Assign roles to finance, founders, legal, agents |
-| Exit | Rotate signers, revoke permissions, replace vendors/frontends |
-
-## CROPS dependency
-
-| Property | Importance |
-|---|---:|
-| Censorship resistance | 4 |
-| Open source | 4 |
-| Privacy | 4 |
-| Security | 5 |
-
-### Hidden trust assumptions
-
-- Safe frontend is authentic.
-- Transaction builder is safe.
-- Simulation API is correct.
-- Signers understand what they sign.
-- Transactions does not leak sensitive information.
-- Payroll, runway, vendors, and strategy are not exposed by default.
-- Signer and approval state is visible and revocable.
-- The company can operate through alternate frontends if the main UI is compromised.
-
-### Access Layer failure
-
-A compromised frontend, bad approval, signer mistake, or false simulation drains the treasury.
-
-### Access Layer asks
-
-- Verifiable treasury frontends.
-- Clear-signing for multisigs.
-- Policy-based multisig.
-- Privacy.
-- Local transaction simulation.
-- Approval and delegation dashboards.
-- Payroll privacy.
 
 
 ## AI-delegating user
